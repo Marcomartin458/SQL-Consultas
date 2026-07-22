@@ -23,7 +23,7 @@ FROM airplanes_data;
 --4. Con el resultado anterior visualizado previamente, escribe una consulta que extraiga los identificadores de vuelo que han volado con un Boeing 737. (Código Modelo Avión = 733). (el código del avión es el que aparece en la tabla airplanes_data, en este caso es 7M7).
 
 SELECT 
-	flight_id
+	f.flight_id 
 FROM flights as f
 INNER JOIN routes r
 	ON f.route_no = r.route_no
@@ -51,7 +51,7 @@ HAVING COUNT (airport_code) > 1;
 
 SELECT
 	a.model,
-	COUNT (DISTINCT flight_id) as num_vuelos
+	COUNT (DISTINCT f.flight_id) as num_vuelos
 FROM flights as f
 INNER JOIN routes r
 	ON f.route_no = r.route_no
